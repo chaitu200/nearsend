@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'"><title>NearSend | One page for file sharing</title><link rel="stylesheet" href="/style.css"><script type="module" src="/home.mjs"></script></head>
+<body><main class="unified">
+<header><strong>NearSend<span>.</span></strong><span class="badge">BROWSER FILE SHARING</span></header>
+<div class="intro unified-intro"><h1>One page for file sharing.</h1><p>Open NearSend in the browser on each device. No app needed.</p>
+<ul class="device-list" aria-label="Device types"><li>Windows</li><li>Android</li><li>iPhone / iPad</li><li>Mac</li></ul></div>
+<section id="preview-notice" aria-labelledby="preview-heading" hidden>
+<h2 id="preview-heading">Open NearSend in a browser tab</h2>
+<p>This preview can block saving files. Open the full page before pairing your devices.</p>
+<a class="button" id="open-full-page" target="_blank" rel="noopener noreferrer">Open NearSend</a>
+</section>
+<div id="sharing-controls" hidden>
+<section class="mode-selector" aria-labelledby="mode-heading">
+<h2 id="mode-heading">How many devices are you sending to?</h2>
+<div class="mode-grid" role="group" aria-label="Sharing mode">
+<button type="button" id="mode-direct" class="mode-card" aria-pressed="false"><strong>One device</strong><span>1-to-1 sharing</span></button>
+<button type="button" id="mode-group" class="mode-card" aria-pressed="false"><strong>Multiple devices</strong><span>Group · up to 5</span></button>
+</div>
+<p id="mode-status" role="status" aria-live="polite"></p>
+</section>
+<div id="active-panel"></div>
+</div>
+<template id="direct-template"><!-- ONE_TO_ONE --></template>
+<template id="group-template"><!-- GROUP --></template>
+<noscript>NearSend needs JavaScript to connect your devices.</noscript>
+<footer>Only the files you select are shared. Keep both browsers open during a transfer. The network has to allow a connection between your devices.</footer>
+</main></body></html>

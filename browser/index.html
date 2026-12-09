@@ -1,0 +1,23 @@
+<section id="pair"><h2>One-to-one sharing</h2>
+<div class="actions" id="roles"><button id="host">Create code</button><button class="alt" id="guest">Enter code</button></div>
+<div id="host-panel" hidden><label for="pin">Share this one-time code</label><input id="pin" readonly><button class="alt" id="copy" type="button">Copy code</button><p>Code expires in 5 minutes. Share it privately.</p></div>
+<form id="guest-panel" hidden><label for="join-pin">Sender’s 8-digit code</label><input id="join-pin" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="off" required><button id="join" type="submit">Request connection</button></form>
+<div id="approval" hidden><p>A receiver is requesting access to your selected files. Approve only if you’re expecting them.</p><div class="actions"><button id="approve">Approve</button><button class="alt" id="reject">Decline</button></div></div>
+<button class="alt" id="reset" hidden>Start over</button>
+<details><summary>Network options · relay for different networks</summary><label><input type="checkbox" id="stun" checked> Use public STUN to find a route</label><p>STUN helps devices on different networks find each other. It can see your IP but doesn’t receive files.</p>
+<label for="turn">Optional TURN URL (for restricted networks)</label><input id="turn" type="text" placeholder="turns:relay.example.com:5349" autocomplete="off"><label for="user">TURN username</label><input id="user" autocomplete="off"><label for="pw">TURN password</label><input id="pw" type="password" autocomplete="off">
+<label for="relay-json">Or paste ICE server credentials JSON</label><textarea id="relay-json" rows="3" autocomplete="off" spellcheck="false" placeholder="Temporary ICE server credentials, not an account API key"></textarea>
+<p>Settings stay in this tab. Set up both devices before creating a fresh pairing code.</p>
+<label><input type="checkbox" id="force-turn"> Require a relay for this connection</label>
+<button id="test-turn" class="alt" type="button">Test relay</button>
+<p id="relay-result" role="status" aria-live="polite"></p></details>
+</section>
+<section id="xfer" hidden><h2>Connected</h2><p id="route">Checking network route…</p><label for="file">Select files for the other device</label><input type="file" id="file" multiple><p id="local">No files shared yet.</p>
+<h3>Files from the other device</h3><p id="no-files">Waiting for the other device to select files.</p><button id="get-all" hidden>Save all files</button><ul id="remote" aria-label="Available files"></ul>
+<div id="offer" hidden><strong id="incoming"></strong><div class="actions"><button id="accept">Accept &amp; save</button><button class="alt" id="decline">Decline</button></div></div>
+<button class="alt" id="cancel" hidden>Cancel transfer</button>
+<progress id="progress" max="1" value="0" hidden></progress><p id="meter"></p>
+
+<button class="alt" id="disconnect">Disconnect</button></section>
+<div id="export" hidden><a id="save" class="button" download>Save to Files</a><button class="alt" id="erase">Clear local copy</button></div>
+<p id="status" role="status" aria-live="polite"></p><a id="switch-mode" class="button" hidden>Open group sharing</a>

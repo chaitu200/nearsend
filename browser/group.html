@@ -1,0 +1,15 @@
+<section id="pair"><h2>Group sharing</h2>
+<div class="actions" id="roles"><button id="create">Create group</button><button id="join-mode" class="alt">Join group</button></div>
+<div id="host-panel" hidden><label for="pin">Shared group code</label><input id="pin" readonly><button class="alt" id="copy">Copy code</button><button id="copy-invite">Copy group invite link</button><p id="code-note">Use the same code on up to five receivers. Joining ends after five minutes.</p></div>
+<form id="guest-panel" hidden><label for="join-pin">8-digit group code</label><input id="join-pin" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="off" required><label for="label">Device name (optional)</label><input id="label" maxlength="30" placeholder="e.g. My iPhone" autocomplete="off"><button id="join">Request connection</button></form>
+<button id="end" class="alt" hidden>End group</button>
+<details><summary>Network options</summary><label><input type="checkbox" id="stun" checked> Use public STUN to find a route</label><p>STUN can see your IP, not your files. A restricted network may need a compatible TURN relay.</p>
+<label for="turn">Optional TURN URL</label><input id="turn" placeholder="turns:relay.example.com:5349" autocomplete="off"><label for="user">TURN username</label><input id="user" autocomplete="off"><label for="pw">TURN password</label><input id="pw" type="password" autocomplete="off"></details>
+</section>
+<section id="send-panel" hidden><h2>Send files</h2><label for="file">Select up to 24 files</label><input type="file" id="file" multiple><p id="selection">No files selected.</p><button id="send" disabled>Send to all</button><p>Multiple files are sent together as one ZIP, without shrinking or changing them.</p><h3>Devices</h3><ul id="devices"></ul></section>
+<section id="receive-panel" hidden><h2>Receive files</h2><p>Keep this tab open. Accept only files you’re expecting.</p>
+<div id="offer" hidden><strong id="incoming"></strong><div class="actions"><button id="accept">Accept &amp; save</button><button class="alt" id="decline">Decline file</button></div></div>
+<p id="meter"></p><progress id="prog" max="1" value="0" hidden></progress>
+<div id="export" hidden><h3>Ready to save on this device</h3><p>Save each file before clearing its local copy.</p><ul id="downloads"></ul></div>
+</section>
+<p id="status" role="status" aria-live="polite"></p><a id="switch-mode" class="button" hidden>Open one-to-one sharing</a>
